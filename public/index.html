@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FJBC | Ontwerp en techniek</title>
+  <meta name="description" content="FJBC is het ontwerp- en tekenwerk van Friso Commissaris: woningen, details en parametrische modellen.">
+  <link rel="preload" href="assets/fonts/BDOGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="nav" data-theme="light">
+    <a href="#top" class="nav__logo" aria-label="FJBC, naar boven"><span class="mark"></span></a>
+    <div class="nav__actions">
+      <a href="#contact" class="btn nav__cta">Plan een gesprek <span class="btn__icon" aria-hidden="true"></span></a>
+      <button class="nav__toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="top-blur" aria-hidden="true"></div>
+
+  <!-- ============ MENU (underlay) ============ -->
+  <div class="menu-frame" aria-hidden="true"></div>
+  <nav class="menu" id="menu" aria-label="Hoofdmenu" inert>
+    <ul class="menu__list">
+      <li><a href="#top" class="is-current">Home</a></li>
+      <li><a href="#werk">Werk</a></li>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu__bottom">
+      <div>
+        <p class="menu__label">Juridisch</p>
+        <a href="#">Gebruiksvoorwaarden</a>
+        <a href="#">Privacyverklaring</a>
+      </div>
+      <div>
+        <p class="menu__label">Contact</p>
+        <a href="mailto:hallo@fjbc.nl">hallo@fjbc.nl</a>
+        <a href="#contact">Gesprek plannen</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="site" id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-header="dark">
+      <div class="hero__media">
+        <!-- Eén <figure> per uitgelicht project. Vervang src, naam en jaartal. -->
+        <figure class="hero__slide is-active" data-name="Villa in het groen" data-year="2026" data-color="#D5593E" data-href="#werk">
+          <img src="assets/img/villa.jpg" alt="Render van een vrijstaande villa met plat dak in een bosrijke omgeving">
+        </figure>
+        <figure class="hero__slide" data-name="Binnenhof" data-year="2025" data-color="#4E6B4A" data-href="#werk">
+          <img src="assets/img/binnenhof.jpg" alt="Render van een binnenhof met bakstenen gevel en serre">
+        </figure>
+        <figure class="hero__slide" data-name="Zwart huis" data-year="2025" data-color="#2F3A45" data-href="#werk">
+          <img src="assets/img/zwart-huis.jpg" alt="Maquette-render van een zwart huis op een grasveld">
+        </figure>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__row">
+        <span class="hero__label">Uitgelicht project</span>
+        <span class="hero__roll" data-roll="name"><span>Villa in het groen</span></span>
+        <span class="hero__roll mono" data-roll="year"><span>2026</span></span>
+        <a class="hero__link" href="#werk">Bekijk project <span class="btn__icon btn__icon--light" aria-hidden="true"></span></a>
+      </div>
+
+      <p class="hero__intro">FJBC is het ontwerp- en tekenwerk van Friso Commissaris. Woningen, details en parametrische modellen, van schets tot bestektekening.</p>
+
+      <div class="hero__progress" aria-hidden="true">
+        <div class="hero__dots"></div>
+        <div class="hero__bar"><span></span></div>
+      </div>
+    </section>
+
+    <main class="main">
+
+      <!-- ============ STATEMENT ============ -->
+      <section class="statement" id="studio">
+        <div class="grid">
+          <h1 class="statement__text display">
+            <span class="swap"><span class="swap__old">Jij</span><span class="swap__new">Ik</span></span>
+            <span class="swap"><span class="swap__old">ziet</span><span class="swap__new">teken</span></span>
+            het detail<br>dat telt.
+          </h1>
+        </div>
+      </section>
+
+      <!-- ============ INTRODUCTIE ============ -->
+      <section class="intro">
+        <div class="grid">
+          <p class="intro__label reveal">Introductie</p>
+          <div class="intro__body reveal">
+            <p>FJBC is het ontwerpwerk van <a href="#">Friso Commissaris</a>, architectuurstudent. Het werk bestaat uit woningontwerpen, bouwkundige details en parametrische modellen in Revit, Rhino en Grasshopper.</p>
+            <p>Elk project begint bij materiaal en maat: welk materiaal, welke dikte, welke aansluiting. Daarna volgen ruimte en gebruik. Deze tekst is een plaatshouder en kan worden vervangen.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ UITGELICHT WERK ============ -->
+      <section class="work" id="werk">
+        <h2 class="work__title display reveal">Uitgelicht werk</h2>
+
+        <div class="work__layout">
+          <div class="work__stage" aria-hidden="true">
+            <div class="orbit"></div>
+            <a class="card" href="#werk" tabindex="-1">
+              <span class="card__tag">Villa in het groen</span>
+              <span class="card__img"><img src="assets/img/villa.jpg" alt=""></span>
+              <span class="card__cta">Bekijk project <span class="arrow-ne"></span></span>
+            </a>
+          </div>
+
+          <div class="work__side">
+            <!-- Projectlijst. data-img = beeld op de kaart, data-color = kleurthema per project. -->
+            <ul class="work__list">
+              <li><a href="#werk" class="is-active" data-img="assets/img/villa.jpg" data-color="#D5593E" data-text="Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.">Villa in het groen</a></li>
+              <li><a href="#werk" data-img="assets/img/binnenhof.jpg" data-color="#4E6B4A" data-text="Woongebouw rond een binnenhof met bakstenen gevel en een serre op de begane grond. Plaatshouder.">Binnenhof</a></li>
+              <li><a href="#werk" data-img="assets/img/zwart-huis.jpg" data-color="#2F3A45" data-text="Klein zwart volume op een grasveld, uitgewerkt als maquette-render. Plaatshouder.">Zwart huis</a></li>
+              <li><a href="#werk" data-img="assets/img/koepel-wit.jpg" data-color="#9A4A32" data-text="Parametrisch koepelpaviljoen met gebogen ribben, opgebouwd in Grasshopper. Plaatshouder.">Koepelpaviljoen</a></li>
+              <li><a href="#werk" data-img="assets/img/keuken-doorsnede.jpg" data-color="#8C8A7E" data-text="Keukenmeubel in doorsnede en axonometrie, met aansluiting op vloer en wand. Plaatshouder.">Keukendetail</a></li>
+            </ul>
+            <p class="work__desc">Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DIENSTEN ============ -->
+      <section class="services">
+        <div class="services__inner">
+          <p class="services__eyebrow reveal"><span class="dot"></span>Waar FJBC aan bijdraagt</p>
+
+          <ol class="services__list">
+            <li class="service is-active" data-img="assets/img/koepel-schets.jpg">
+              <span class="service__num mono">(01)</span>
+              <div>
+                <h3 class="service__title">Ontwerp</h3>
+                <div class="service__body"><p>Een ontwerp begint bij de plek, het programma en het budget. Daarna volgen volume, indeling en materiaal. Zo blijft elke keuze terug te leiden naar de basis.</p></div>
+              </div>
+            </li>
+            <li class="service" data-img="assets/img/keuken-doorsnede.jpg">
+              <span class="service__num mono">(02)</span>
+              <div>
+                <h3 class="service__title">Bouwkundig tekenen</h3>
+                <div class="service__body"><p>Plattegronden, gevels en doorsneden in Revit en AutoCAD, volgens een vaste tekenstandaard. Een vaste standaard geeft meer zekerheid bij uitwisseling met constructeur en aannemer.</p></div>
+              </div>
+            </li>
+            <li class="service" data-img="assets/img/detail-doorsnede.jpg">
+              <span class="service__num mono">(03)</span>
+              <div>
+                <h3 class="service__title">Detaillering</h3>
+                <div class="service__body"><p>Aansluitingen van vloer, wand en dak op schaal 1:5 en 1:10. Per detail staan materiaal, dikte en bevestiging op tekening.</p></div>
+              </div>
+            </li>
+            <li class="service" data-img="assets/img/koepel-wit.jpg">
+              <span class="service__num mono">(04)</span>
+              <div>
+                <h3 class="service__title">Parametrisch ontwerp</h3>
+                <div class="service__body"><p>Vormen en constructies die in Rhino en Grasshopper worden opgebouwd. Een parameter aanpassen werkt direct door in het hele model.</p></div>
+              </div>
+            </li>
+            <li class="service" data-img="assets/img/villa.jpg">
+              <span class="service__num mono">(05)</span>
+              <div>
+                <h3 class="service__title">Visualisatie</h3>
+                <div class="service__body"><p>Renders in Blender met daglicht, materiaal en schaal zoals het ontwerp bedoeld is. Het beeld volgt de tekening, niet andersom.</p></div>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="services__media" aria-hidden="true">
+            <img src="assets/img/koepel-schets.jpg" alt="">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ CITATEN ============ -->
+      <section class="quotes" aria-label="Citaten">
+        <div class="quotes__inner">
+          <div class="quotes__left">
+            <div class="quotes__controls">
+              <button class="arrow arrow--prev" aria-label="Vorig citaat"></button>
+              <button class="arrow arrow--next" aria-label="Volgend citaat"></button>
+              <span class="quotes__count mono"><span class="quotes__i">01</span>/<span class="quotes__n">03</span></span>
+            </div>
+            <div class="quotes__track">
+              <!-- Plaatshouders: vervang door echte citaten met toestemming van de afzender. -->
+              <blockquote class="quote is-active" data-name="Naam opdrachtgever" data-role="Functie, organisatie" data-initials="AB">
+                <p>"Plaatshouder voor een citaat van een opdrachtgever of docent. Twee of drie zinnen over de samenwerking, de tekeningen of het eindresultaat."</p>
+              </blockquote>
+              <blockquote class="quote" data-name="Naam docent" data-role="Docent, opleiding" data-initials="CD">
+                <p>"Plaatshouder voor een tweede citaat. Bijvoorbeeld een beoordeling van een ontwerpopdracht of stage."</p>
+              </blockquote>
+              <blockquote class="quote" data-name="Naam collega" data-role="Functie, bureau" data-initials="EF">
+                <p>"Plaatshouder voor een derde citaat. Houd het kort en feitelijk, zonder superlatieven."</p>
+              </blockquote>
+            </div>
+            <div class="quotes__bar"><span></span></div>
+          </div>
+          <div class="quotes__person">
+            <span class="avatar mono">AB</span>
+            <p class="quotes__name">Naam opdrachtgever</p>
+            <p class="quotes__role">Functie, organisatie</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GEREEDSCHAP ============ -->
+      <section class="tools" aria-label="Software">
+        <ul class="tools__list">
+          <li class="reveal"><span class="tools__k mono">BIM</span><span class="tools__v">Revit</span></li>
+          <li class="reveal"><span class="tools__k mono">3D</span><span class="tools__v">Rhino</span></li>
+          <li class="reveal"><span class="tools__k mono">PARAM</span><span class="tools__v">Grasshopper</span></li>
+          <li class="reveal"><span class="tools__k mono">RENDER</span><span class="tools__v">Blender</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="cta" id="contact">
+        <div class="cta__inner">
+          <div class="cta__text">
+            <h2 class="display reveal">Heb je een project<br>in gedachten?</h2>
+            <a class="btn reveal" href="mailto:hallo@fjbc.nl">Neem contact op <span class="btn__icon" aria-hidden="true"></span></a>
+          </div>
+          <pre class="ascii mono" aria-hidden="true">ccccccccccccccccccccccccccccb.              fccccccccccccccb
+ccccccccccccccccccccccccccccc:              bccccccccccccccc
+ccccccccccccccccccccccccccccc:              bccccccccccccccc
+ccccccccccccccccccccccccccccc:              bccccccccccccccc
+ccccccccccccccccccccccccccccc.              bccccccccccccccc
+ccccccccccccccfiiiiiiiiiiii;.               bccccccccccccccc
+ccccccccccccccfiiiiiiiiii;                  bccccccccccccccc
+cccccccccccccccccccccccccc;                 bccccccccccccccc
+cccccccccccccccccccccccccci :bcccccccccccj  bccccccccccccccc
+cccccccccccccccccccccccccci ;ccccccccccccb  bccccccccccccccc
+cccccccccccccccccccccccccc; ;cccccccccccccbbcccccccccccccccc
+ccccccccccccccbbbbbbbbbbbj  ;ccccccccccccccccccccccccccccccc
+cccccccccccccci             ;ccccccccccccccccccccccccccccccc
+cccccccccccccc;             ;ccccccccccccccccccccccccccccccc
+cccccccccccccc;             :ccccccccccccccccccccccccccccccc
+cccccccccccccc;              icccccccccccccccccccccccccccccf
+;iiiiiiiiiiii;                .;iiiiiiiiiiiiiiiiiiiiiiiii;. 
+jbbbbbbbbbbbbbbbbbbbbbbbbfj:    ;jbbbbbbbbbbbbbbbbbbbbbbfj; 
+cccccccccccccccccccccccccccci .bcccccccccccccccccccccccccccb
+ccccccccccccccccccccccccccccb jccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccb jccccccccccccccccccccccccccccc
+ccccccccccccjjjbccccccccccccb jccccccccccccccccccccccccccccc
+cccccccccccb...jccccccccccccb jccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccci jcccccccccccc:..bccccccccccccc
+ccccccccccccccccccccccccccb;  jcccccccccccc.  :jjjjjjjjjjjjj
+ccccccccccccccccccccccccccf:  jcccccccccccc.   .............
+cccccccccccccccccccccccccccc; jcccccccccccc.  jccccccccccccc
+cccccccccccb:::fccccccccccccb jccccccccccccbffcccccccccccccc
+cccccccccccb;;;bccccccccccccb jccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccb jccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccb jccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccj :ccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccf.  ;bcccccccccccccccccccccccccf:</pre>
+        </div>
+      </section>
+
+    </main>
+
+
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-header="light">
+    <div class="footer__shade" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <div>
+        <p class="footer__label">Contact</p>
+        <a href="mailto:hallo@fjbc.nl">hallo@fjbc.nl</a>
+        <a href="#contact">Gesprek plannen</a>
+      </div>
+      <div>
+        <p class="footer__label">Navigatie</p>
+        <a href="#top">Home</a>
+        <a href="#werk">Werk</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <p class="footer__label">Studio</p>
+        <span>Nederland</span>
+        <span class="mono"><span class="clock">--:--</span> CET</span>
+        <span class="mono">52.1326° N, 5.2913° E</span>
+      </div>
+      <div>
+        <p class="footer__label">Privacy</p>
+        <span>Copyright © <span class="year">2026</span> FJBC</span>
+        <a href="#">Gebruiksvoorwaarden</a>
+        <a href="#">Privacyverklaring</a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">FJBC<span class="footer__dot"></span></p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
