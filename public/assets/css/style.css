@@ -106,7 +106,7 @@ ul, ol { list-style: none; }
 .nav > * { pointer-events: auto; }
 .nav[data-theme="dark"] { color: var(--bg); }
 .nav__logo .mark {
-  display: block; width: 30px; aspect-ratio: 521 / 552;
+  display: block; width: clamp(36px, 2.6vw, 52px); aspect-ratio: 521 / 552;
   background: currentColor;
   -webkit-mask: url("../img/fjbc-mark.png") center / contain no-repeat;
           mask: url("../img/fjbc-mark.png") center / contain no-repeat;
@@ -192,9 +192,9 @@ ul, ol { list-style: none; }
 .hero__slide.is-leaving { clip-path: inset(0 0 0 0); z-index: 1; }
 .hero__slide img {
   width: 100%; height: 100%; object-fit: cover;
-  transform: scale(1.12); transition: transform 7s linear;
+  transform: scale(1.04); transition: transform 7s linear;
 }
-.hero__slide.is-active img { transform: scale(1.02); }
+.hero__slide.is-active img { transform: scale(1); }
 .hero__shade { background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.05) 40%, rgba(0,0,0,.45)); z-index: 3; }
 
 .hero__row {

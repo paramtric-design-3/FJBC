@@ -22,6 +22,18 @@ wrangler.jsonc        Cloudflare Workers-config, serveert de map public/
 
 Projecten in de hero staan als `<figure class="hero__slide">` in `index.html`, met naam, jaartal en kleur als `data-`attributen. De projectlijst onder "Uitgelicht werk" werkt op dezelfde manier: `data-img` is het beeld op de kaart, `data-color` het kleurthema van dat project en `data-text` de korte omschrijving. Diensten, citaten en de footer staan als gewone HTML in dezelfde file. Teksten die nog vervangen moeten worden zijn als plaatshouder gemarkeerd, net als het e-mailadres `hallo@fjbc-commissaris.com` en de citaten.
 
+## Beeldkwaliteit
+
+Elke build draait `node tools/check-images.mjs`. Het script meet de breedte van elk gebruikt beeld en meldt wat onder de minimumeis valt. De deploy gaat door; met `--strict` stopt het script met een foutcode.
+
+| Gebruik | Minimale breedte | Aanbevolen export |
+| --- | --- | --- |
+| Hero (volle schermbreedte) | 2560 px | 3840 × 2160 px |
+| Projectkaart en -lijst | 1600 px | 2400 px breed |
+| Beeld naast diensten | 1000 px | 1600 px breed |
+
+Renders worden opgeslagen als JPEG met kwaliteit 85 tot 90, of als PNG. In Blender staat dit onder Output Properties, Resolution: 3840 × 2160 px op 100 %.
+
 ## Lokaal bekijken
 
 ```

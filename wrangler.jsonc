@@ -3,6 +3,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fjbc",
   "compatibility_date": "2026-11-01",
+  // controleert bij elke build de beeldkwaliteit (meldt alleen, stopt de deploy niet)
+  "build": { "command": "node tools/check-images.mjs" },
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
