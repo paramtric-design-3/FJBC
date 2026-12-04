@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FJBC | Shop</title>
+  <meta name="description" content="Prints, detailsets en Grasshopper-scripts van FJBC.">
+  <link rel="preload" href="assets/fonts/BDOGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-shop">
+
+  <!-- ============ HEADER ============ -->
+  <header class="nav" data-theme="light">
+    <a href="./" class="nav__logo" aria-label="FJBC, naar de homepage"><span class="mark"></span></a>
+    <div class="nav__actions">
+      <a href="./#contact" class="btn nav__cta">Plan een gesprek <span class="btn__icon" aria-hidden="true"></span></a>
+      <button class="nav__toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="top-blur" aria-hidden="true"></div>
+
+  <!-- ============ MENU (underlay) ============ -->
+  <div class="menu-frame" aria-hidden="true"></div>
+  <nav class="menu" id="menu" aria-label="Hoofdmenu" inert>
+    <ul class="menu__list">
+      <li><a href="./">Home</a></li>
+      <li><a href="./#werk">Werk</a></li>
+      <li><a href="shop.html" class="is-current">Shop</a></li>
+      <li><a href="./#studio">Studio</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <div class="menu__bottom">
+      <div>
+        <p class="menu__label">Juridisch</p>
+        <a href="privacy.html">Privacyverklaring</a>
+      </div>
+      <div>
+        <p class="menu__label">Contact</p>
+        <a href="mailto:hallo@fjbc-commissaris.com">hallo@fjbc-commissaris.com</a>
+        <a href="./#contact">Gesprek plannen</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="site" id="top">
+    <main class="main shop">
+
+      <!-- ============ KOP ============ -->
+      <section class="shop__head grid">
+        <p class="shop__label"><span class="dot"></span> Shop</p>
+        <h1 class="display shop__title">Prints, details en scripts uit het eigen werk.</h1>
+        <p class="shop__intro">Elke print is gedrukt op 310 g mat papier. Digitale bestanden komen direct na betaling per e-mail. Alle producten en prijzen hieronder zijn nog plaatshouders.</p>
+      </section>
+
+      <!-- ============ FILTER ============ -->
+      <div class="shop__filter" role="toolbar" aria-label="Filter op soort">
+        <button class="is-active" data-filter="alle">Alle <span class="mono">(6)</span></button>
+        <button data-filter="print">Prints <span class="mono">(3)</span></button>
+        <button data-filter="digitaal">Digitaal <span class="mono">(3)</span></button>
+      </div>
+
+      <!-- ============ PRODUCTEN ============
+           Per product:
+           data-soort   print of digitaal (voor het filter)
+           data-betaal  betaallink, bijvoorbeeld een Stripe Payment Link.
+                        Leeg laten: de knop opent dan een e-mail met de bestelling. -->
+      <ul class="products">
+        <li class="product reveal" data-soort="print" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/koepel-schets.jpg" alt="" loading="lazy">
+            <span class="product__tag">Print</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Koepelpaviljoen, schets</h2>
+            <p class="product__price mono">€ 85</p>
+          </div>
+          <p class="product__spec mono">A2 · 420 × 594 mm · mat 310 g</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="print" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/villa.jpg" alt="" loading="lazy">
+            <span class="product__tag">Print</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Villa in het groen</h2>
+            <p class="product__price mono">€ 95</p>
+          </div>
+          <p class="product__spec mono">50 × 40 cm · mat 310 g</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="print" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/keuken-doorsnede.jpg" alt="" loading="lazy">
+            <span class="product__tag">Print</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Keukenmeubel, doorsnede</h2>
+            <p class="product__price mono">€ 45</p>
+          </div>
+          <p class="product__spec mono">A3 · 297 × 420 mm · mat 310 g</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="digitaal" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/boomstructuur-a.jpg" alt="" loading="lazy">
+            <span class="product__tag">Digitaal</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Boomstructuur, Grasshopper</h2>
+            <p class="product__price mono">€ 29</p>
+          </div>
+          <p class="product__spec mono">.gh · Rhino 8 · met uitleg in PDF</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="digitaal" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/detail-doorsnede.jpg" alt="" loading="lazy">
+            <span class="product__tag">Digitaal</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Detailset vloer en wand</h2>
+            <p class="product__price mono">€ 39</p>
+          </div>
+          <p class="product__spec mono">12 details · 1:5 · PDF en DWG</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="digitaal" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/koepel-wit.jpg" alt="" loading="lazy">
+            <span class="product__tag">Digitaal</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Koepelribben, Grasshopper</h2>
+            <p class="product__price mono">€ 35</p>
+          </div>
+          <p class="product__spec mono">.gh · Rhino 8 · parameters voor straal en ribben</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+
+      <!-- ============ LEVERING ============ -->
+      <section class="intro grid shop__terms">
+        <p class="intro__label"><span class="dot"></span> Levering en betaling</p>
+        <div class="intro__body">
+          <p>Prints worden binnen vijf werkdagen verstuurd in een kartonnen koker. Verzending binnen Nederland is inbegrepen.</p>
+          <p>Digitale bestanden komen direct na betaling per e-mail. Ze zijn bedoeld voor eigen gebruik en niet voor doorverkoop.</p>
+          <p>Een vraag over een product of een print op een ander formaat kan naar <a href="mailto:hallo@fjbc-commissaris.com">hallo@fjbc-commissaris.com</a>.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-header="light">
+    <div class="footer__shade" aria-hidden="true"></div>
+    <div class="footer__cols">
+      <div>
+        <p class="footer__label">Contact</p>
+        <a href="mailto:hallo@fjbc-commissaris.com">hallo@fjbc-commissaris.com</a>
+        <a href="./#contact">Gesprek plannen</a>
+      </div>
+      <div>
+        <p class="footer__label">Navigatie</p>
+        <a href="./">Home</a>
+        <a href="./#werk">Werk</a>
+        <a href="shop.html">Shop</a>
+        <a href="./#contact">Contact</a>
+      </div>
+      <div>
+        <p class="footer__label">Studio</p>
+        <span>Nederland</span>
+        <span class="mono"><span class="clock">--:--</span> <span class="tz">CET</span></span>
+        <span class="mono">52.1326° N, 5.2913° E</span>
+      </div>
+      <div>
+        <p class="footer__label">Privacy</p>
+        <span>Copyright © <span class="year">2026</span> FJBC</span>
+        <a href="privacy.html">Privacyverklaring</a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">FJBC<span class="footer__dot"></span></p>
+  </footer>
+
+  <script src="assets/js/shop.js" defer></script>
+</body>
+</html>
