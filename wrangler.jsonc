@@ -7,6 +7,8 @@
     "directory": "./public",
     "not_found_handling": "404-page"
   },
+  // preview-adressen op workers.dev voor branches
+  "preview_urls": true,
   // nodig voor preview-builds van branches (npx wrangler preview)
   "previews": {}
 }
