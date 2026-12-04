@@ -31,9 +31,9 @@
   <nav class="menu" id="menu" aria-label="Hoofdmenu" inert>
     <ul class="menu__list">
       <li><a href="#top" class="is-current">Home</a></li>
+      <li><a href="#studio">Studio</a></li>
       <li><a href="#werk">Werk</a></li>
       <li><a href="shop.html">Shop</a></li>
-      <li><a href="#studio">Studio</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="menu__bottom">
@@ -111,31 +111,33 @@
         <h2 class="work__title display reveal">Uitgelicht werk</h2>
 
         <div class="work__layout">
-          <div class="work__stage" aria-hidden="true">
+          <div class="work__stage is-3d" aria-hidden="true">
             <a class="card" href="#werk" tabindex="-1">
               <span class="card__back card__back--1"><img src="assets/img/binnenhof.jpg" alt=""></span>
               <span class="card__back card__back--2"><img src="assets/img/zwart-huis.jpg" alt=""></span>
-              <span class="card__tag">Villa in het groen</span>
-              <span class="card__img"><img src="assets/img/villa.jpg" alt=""></span>
+              <span class="card__tag">Nexum</span>
+              <span class="card__img"><img src="assets/img/koepel-wit.jpg" alt=""></span>
               <span class="card__cta">Bekijk project <span class="arrow-ne"></span></span>
             </a>
             <!-- draaibaar 3D-model: vervangt de kaart bij een project met data-model -->
-            <figure class="work__model" data-src="assets/models/koepel.bin">
-              <canvas aria-label="3D-model van het koepelpaviljoen, sleep om te draaien" role="img"></canvas>
-              <figcaption class="work__model-cap mono"><span>Koepelpaviljoen, 3D</span><span class="work__model-hint">Sleep om te draaien</span></figcaption>
+            <figure class="work__model" data-src="assets/models/nexum.bin.gz" data-yaw="105" data-pitch="16">
+              <canvas aria-label="3D-model van Nexum, sleep om te draaien" role="img"></canvas>
+              <figcaption class="work__model-cap mono"><span>Nexum, 3D</span><span class="work__model-hint">Sleep om te draaien</span></figcaption>
             </figure>
           </div>
 
           <div class="work__side">
-            <!-- Projectlijst. data-img = beeld op de kaart, data-color = kleurthema per project. -->
+            <!-- Projectlijst. Standaard staat alleen Nexum open; "Meer projecten" toont de rest.
+                 data-img = beeld op de kaart, data-color = kleurthema, data-model = 3D-model in plaats van de kaart. -->
             <ul class="work__list">
-              <li><a href="#werk" class="is-active" data-img="assets/img/villa.jpg" data-color="#D5593E" data-text="Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.">Villa in het groen</a></li>
-              <li><a href="#werk" data-img="assets/img/binnenhof.jpg" data-color="#4E6B4A" data-text="Woongebouw rond een binnenhof met bakstenen gevel en een serre op de begane grond. Plaatshouder.">Binnenhof</a></li>
-              <li><a href="#werk" data-img="assets/img/zwart-huis.jpg" data-color="#2F3A45" data-text="Klein zwart volume op een grasveld, uitgewerkt als maquette-render. Plaatshouder.">Zwart huis</a></li>
-              <li><a href="#werk" data-img="assets/img/koepel-wit.jpg" data-model data-color="#9A4A32" data-text="Parametrisch koepelpaviljoen met gebogen ribben, opgebouwd in Grasshopper. Plaatshouder.">Koepelpaviljoen</a></li>
-              <li><a href="#werk" data-img="assets/img/keuken-doorsnede.jpg" data-color="#8C8A7E" data-text="Keukenmeubel in doorsnede en axonometrie, met aansluiting op vloer en wand. Plaatshouder.">Keukendetail</a></li>
+              <li><a href="#werk" class="is-active" data-img="assets/img/koepel-wit.jpg" data-model data-color="#9A4A32" data-text="Nexum: paviljoen met een rasterkoepel, een boomstructuur binnenin en een schil van gebogen ribben. Opgebouwd in Rhino en Grasshopper. Sleep het model om het te draaien.">Nexum</a></li>
+              <li class="work__more-item"><a href="#werk" data-img="assets/img/villa.jpg" data-color="#D5593E" data-text="Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.">Villa in het groen</a></li>
+              <li class="work__more-item"><a href="#werk" data-img="assets/img/binnenhof.jpg" data-color="#4E6B4A" data-text="Woongebouw rond een binnenhof met bakstenen gevel en een serre op de begane grond. Plaatshouder.">Binnenhof</a></li>
+              <li class="work__more-item"><a href="#werk" data-img="assets/img/zwart-huis.jpg" data-color="#2F3A45" data-text="Klein zwart volume op een grasveld, uitgewerkt als maquette-render. Plaatshouder.">Zwart huis</a></li>
+              <li class="work__more-item"><a href="#werk" data-img="assets/img/keuken-doorsnede.jpg" data-color="#8C8A7E" data-text="Keukenmeubel in doorsnede en axonometrie, met aansluiting op vloer en wand. Plaatshouder.">Keukendetail</a></li>
             </ul>
-            <p class="work__desc">Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.</p>
+            <button class="work__more mono" aria-expanded="false">Meer projecten <span>(4)</span></button>
+            <p class="work__desc">Nexum: paviljoen met een rasterkoepel, een boomstructuur binnenin en een schil van gebogen ribben. Opgebouwd in Rhino en Grasshopper. Sleep het model om het te draaien.</p>
           </div>
         </div>
       </section>
@@ -186,37 +188,6 @@
           <figure class="services__media" data-fit="contain" aria-hidden="true">
             <img src="assets/img/koepel-schets.jpg" alt="">
           </figure>
-        </div>
-      </section>
-
-      <!-- ============ CITATEN ============ -->
-      <section class="quotes" aria-label="Citaten">
-        <div class="quotes__inner">
-          <div class="quotes__left">
-            <div class="quotes__controls">
-              <button class="arrow arrow--prev" aria-label="Vorig citaat"></button>
-              <button class="arrow arrow--next" aria-label="Volgend citaat"></button>
-              <span class="quotes__count mono"><span class="quotes__i">01</span>/<span class="quotes__n">03</span></span>
-            </div>
-            <div class="quotes__track">
-              <!-- Plaatshouders: vervang door echte citaten met toestemming van de afzender. -->
-              <blockquote class="quote is-active" data-name="Naam opdrachtgever" data-role="Functie, organisatie" data-initials="AB">
-                <p>"Plaatshouder voor een citaat van een opdrachtgever of docent. Twee of drie zinnen over de samenwerking, de tekeningen of het eindresultaat."</p>
-              </blockquote>
-              <blockquote class="quote" data-name="Naam docent" data-role="Docent, opleiding" data-initials="CD">
-                <p>"Plaatshouder voor een tweede citaat. Bijvoorbeeld een beoordeling van een ontwerpopdracht of stage."</p>
-              </blockquote>
-              <blockquote class="quote" data-name="Naam collega" data-role="Functie, bureau" data-initials="EF">
-                <p>"Plaatshouder voor een derde citaat. Houd het kort en feitelijk, zonder superlatieven."</p>
-              </blockquote>
-            </div>
-            <div class="quotes__bar"><span></span></div>
-          </div>
-          <div class="quotes__person">
-            <span class="avatar mono">AB</span>
-            <p class="quotes__name">Naam opdrachtgever</p>
-            <p class="quotes__role">Functie, organisatie</p>
-          </div>
         </div>
       </section>
 
@@ -290,6 +261,7 @@ cccccccccccccccccccccccccccf.  ;bcccccccccccccccccccccccccf:</pre>
       <div>
         <p class="footer__label">Navigatie</p>
         <a href="#top">Home</a>
+        <a href="#studio">Studio</a>
         <a href="#werk">Werk</a>
         <a href="shop.html">Shop</a>
         <a href="#contact">Contact</a>

@@ -350,32 +350,6 @@ ul, ol { list-style: none; }
 .services__media[data-fit="contain"] img { object-fit: contain; padding: 8%; }
 .services__media.is-switching img { opacity: 0; transform: scale(1.04); }
 
-/* ---------- citaten ---------- */
-.quotes { padding: 12vh 0 16vh; }
-.quotes__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); padding-inline: var(--gutter); align-items: start; }
-.quotes__left { grid-column: 2 / 6; }
-.quotes__controls { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
-.arrow { width: 18px; height: 18px; position: relative; }
-.arrow::before { content: ""; position: absolute; inset: 0; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / 100% no-repeat; }
-.arrow--prev::before { transform: scaleX(-1); }
-.arrow:hover { color: var(--accent); }
-.quotes__count { margin-left: auto; font-size: .7rem; }
-.quotes__track { display: grid; }
-.quote { grid-area: 1 / 1; font-size: .95rem; line-height: 1.4; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .7s var(--ease-out); pointer-events: none; }
-.quote.is-active { opacity: 1; transform: none; pointer-events: auto; }
-.quotes__bar { margin-top: 40px; height: 1px; background: var(--ink-15); }
-.quotes__bar span { display: block; height: 100%; width: 0; background: var(--ink); }
-.quotes__person { grid-column: 7 / 10; font-size: .95rem; transition: opacity .4s; }
-.quotes__person.is-switching { opacity: 0; }
-.avatar {
-  display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%;
-  background: #cfcfcf; color: var(--ink-50); font-size: .8rem; margin-bottom: 22px;
-}
-.quotes__name { font-weight: 500; }
-.quotes__role { color: var(--ink-50); }
-
 /* ---------- gereedschap ---------- */
 .tools { padding: 4vh var(--gutter) 22vh; }
 .tools__list { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); padding-inline: 4%; }
@@ -458,9 +432,6 @@ ul, ol { list-style: none; }
   .service { grid-template-columns: 44px 1fr; }
   .service__title { font-size: clamp(1.9rem, 8vw, 3rem); }
   .service__num { padding-top: .9em; }
-  .quotes__inner { grid-template-columns: 1fr; }
-  .quotes__left, .quotes__person { grid-column: 1; }
-  .quotes__person { margin-top: 40px; display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; align-items: center; }
   .avatar { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
   .tools__list { grid-template-columns: 1fr 1fr; row-gap: 20px; padding: 0; }
   .cta__inner { grid-template-columns: 1fr; row-gap: 50px; }
@@ -596,3 +567,14 @@ html.fjbc-on [data-fjbc-logo] { visibility: hidden; }
 }
 .work__model-hint { transition: opacity .4s; }
 .work__model.is-dragging .work__model-hint { opacity: 0; }
+
+/* ---------- projectlijst: alleen Nexum, de rest na een klik ---------- */
+.work__more-item { display: none; }
+.work__list.is-open .work__more-item { display: block; animation: work-more .5s var(--ease-out) both; }
+.work__list.is-open .work__more-item:nth-child(3) { animation-delay: .05s; }
+.work__list.is-open .work__more-item:nth-child(4) { animation-delay: .1s; }
+.work__list.is-open .work__more-item:nth-child(5) { animation-delay: .15s; }
+@keyframes work-more { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.work__more { margin-top: 16px; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); }
+.work__more span { color: rgba(19, 19, 19, .6); }
+.work__more:hover { color: var(--accent); }

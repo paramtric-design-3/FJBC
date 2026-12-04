@@ -157,6 +157,15 @@
   });
   if (links[0]) { stage.style.setProperty('--c', links[0].dataset.color); fillBacks(0); }
 
+  // alleen Nexum staat open; de andere projecten verschijnen na een klik op "Meer projecten"
+  const more = $('.work__more');
+  if (more) more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', open);
+    $('.work__list').classList.toggle('is-open', open);
+    more.firstChild.textContent = open ? 'Minder projecten ' : 'Meer projecten ';
+  });
+
   // kaart beweegt licht mee met de muis
   stage.addEventListener('pointermove', e => {
     if (reduce) return;
@@ -196,37 +205,6 @@
     const i = Math.min(services.length - 1, Math.floor(p * services.length));
     setService(services[i]);
   }
-
-  /* ---------- citaten ---------- */
-  const quotes = $$('.quote');
-  const qBar = $('.quotes__bar span');
-  const person = $('.quotes__person');
-  const Q_DURATION = 7000;
-  let qi = 0, qStart = performance.now();
-  $('.quotes__n').textContent = String(quotes.length).padStart(2, '0');
-  function setQuote(i) {
-    qi = (i + quotes.length) % quotes.length;
-    quotes.forEach((q, k) => q.classList.toggle('is-active', k === qi));
-    $('.quotes__i').textContent = String(qi + 1).padStart(2, '0');
-    person.classList.add('is-switching');
-    setTimeout(() => {
-      const q = quotes[qi];
-      $('.avatar', person).textContent = q.dataset.initials;
-      $('.quotes__name', person).textContent = q.dataset.name;
-      $('.quotes__role', person).textContent = q.dataset.role;
-      person.classList.remove('is-switching');
-    }, 300);
-    qStart = performance.now();
-  }
-  $('.arrow--prev').addEventListener('click', () => setQuote(qi - 1));
-  $('.arrow--next').addEventListener('click', () => setQuote(qi + 1));
-  function quotesTick(now) {
-    const p = clamp((now - qStart) / Q_DURATION);
-    qBar.style.width = (p * 100) + '%';
-    if (p >= 1 && !reduce) setQuote(qi + 1);
-    requestAnimationFrame(quotesTick);
-  }
-  requestAnimationFrame(quotesTick);
 
   /* ---------- ascii-logo: letters reageren op de muis ---------- */
   const ascii = $('.ascii');
