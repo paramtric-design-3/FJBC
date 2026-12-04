@@ -6,5 +6,7 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // nodig voor preview-builds van branches (npx wrangler preview)
+  "previews": {}
 }
