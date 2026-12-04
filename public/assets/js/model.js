@@ -27,11 +27,13 @@
   new IntersectionObserver(e => { if (e[0].isIntersecting) { near = true; maybeStart(); } }, { rootMargin: '600px 0px' }).observe(stage);
 
   async function load(url) {
-    const res = await fetch(url);
-    if (url.endsWith('.gz') && 'DecompressionStream' in window) {
-      return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const raw = await fetch(url).then(r => r.arrayBuffer());
+    const b = new Uint8Array(raw, 0, 2);
+    // gzip herkennen aan de eerste twee bytes; heeft de server al uitgepakt, dan direct gebruiken
+    if (b[0] === 0x1f && b[1] === 0x8b) {
+      return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     }
-    return res.arrayBuffer();
+    return raw;
   }
 
   async function init() {
