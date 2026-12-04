@@ -88,32 +88,29 @@
   }
   if (slides.length > 1) requestAnimationFrame(heroTick);
 
-  /* ---------- statement: woorden wisselen tijdens scrollen ---------- */
+  /* ---------- statement: woorden wisselen eenmalig bij binnenkomen ---------- */
+  // Eerst staat er "Jij ziet het detail dat telt." Zodra de zin in beeld is,
+  // schuiven "Jij" en "ziet" omhoog weg en komen "Ik" en "teken" van onder.
+  // Het woordvak krijgt een vaste breedte die mee animeert, zodat er geen gat
+  // of overlap ontstaat, ook niet als de bezoeker halverwege stopt.
   const statement = $('.statement');
-  function updateStatement() {
-    const r = statement.getBoundingClientRect();
-    // 0 wanneer de sectie onderin binnenkomt, 1 wanneer de tekst in het midden staat
-    const p = clamp((innerHeight * 0.95 - r.top) / (innerHeight * 0.55));
-    const v = reduce ? 1 : p;
-    statement.style.setProperty('--p', v.toFixed(3));
-    // breedte van elk woordvak schuift mee van oud naar nieuw woord, zodat er geen gat blijft
+  const swaps = $$('.swap');
+  function sizeSwaps() {
+    const done = statement.classList.contains('is-swapped');
     swaps.forEach(s => {
-      const wide = Math.max(s.old, s.neu);
-      const t = clamp((v - 0.5) / 0.5);
-      s.el.style.width = (wide + (s.neu - wide) * t) + 'px';
+      const w = $(done ? '.swap__new' : '.swap__old', s).getBoundingClientRect().width;
+      s.style.width = w + 'px';
     });
   }
-  const swaps = $$('.swap').map(el => ({ el, old: 0, neu: 0 }));
-  function measureSwaps() {
-    swaps.forEach(s => {
-      s.el.style.width = '';
-      s.old = $('.swap__old', s.el).getBoundingClientRect().width;
-      s.neu = $('.swap__new', s.el).getBoundingClientRect().width;
-    });
-  }
-  measureSwaps();
-  if (document.fonts) document.fonts.ready.then(() => { measureSwaps(); updateStatement(); });
-  addEventListener('resize', () => { measureSwaps(); updateStatement(); });
+  sizeSwaps();
+  if (document.fonts) document.fonts.ready.then(sizeSwaps);
+  addEventListener('resize', sizeSwaps);
+  const sio = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    sio.disconnect();
+    setTimeout(() => { statement.classList.add('is-swapped'); sizeSwaps(); }, reduce ? 0 : 200);
+  }, { rootMargin: '0px 0px -30% 0px' });
+  sio.observe($('.statement__text'));
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver(entries => {
@@ -121,78 +118,56 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- uitgelicht werk: kaart, lijst en zwevende tegels ---------- */
+  /* ---------- uitgelicht werk: kaart met stapel en projectlijst ---------- */
   const card = $('.card');
   const cardImg = $('.card__img img');
   const cardTag = $('.card__tag');
+  const backs = $$('.card__back img');
   const desc = $('.work__desc');
   const links = $$('.work__list a');
   const stage = $('.work__stage');
 
+  function fillBacks(i) {
+    // de twee kaarten achter de hoofdkaart tonen de volgende projecten
+    backs.forEach((img, k) => { img.src = links[(i + k + 1) % links.length].dataset.img; });
+  }
   function setProject(a) {
     if (a.classList.contains('is-active')) return;
     links.forEach(l => l.classList.remove('is-active'));
     a.classList.add('is-active');
-    const color = a.dataset.color;
-    stage.style.setProperty('--c', color);
-    a.parentElement.parentElement.style.setProperty('--c', color);
+    stage.style.setProperty('--c', a.dataset.color);
+    a.closest('ul').style.setProperty('--c', a.dataset.color);
     cardTag.textContent = a.textContent;
-    cardImg.style.opacity = 0;
+    card.classList.add('is-switching');
     desc.style.opacity = 0;
     setTimeout(() => {
       cardImg.src = a.dataset.img;
+      fillBacks(links.indexOf(a));
       desc.textContent = a.dataset.text;
-      cardImg.style.opacity = 1;
+      card.classList.remove('is-switching');
       desc.style.opacity = 1;
-    }, 250);
-    // kleine draai als overgang
-    card.animate([
-      { transform: getComputedStyle(card).transform },
-      { transform: 'rotateY(-8deg) rotateX(2deg) rotateZ(1deg) scale(.97)' },
-      { transform: getComputedStyle(card).transform }
-    ], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }, 280);
   }
   links.forEach(a => {
     a.addEventListener('mouseenter', () => setProject(a));
     a.addEventListener('focus', () => setProject(a));
     a.addEventListener('click', e => { e.preventDefault(); setProject(a); });
   });
-  if (links[0]) stage.style.setProperty('--c', links[0].dataset.color);
+  if (links[0]) { stage.style.setProperty('--c', links[0].dataset.color); fillBacks(0); }
 
-  // kaart kantelt licht mee met de muis
+  // kaart beweegt licht mee met de muis
   stage.addEventListener('pointermove', e => {
+    if (reduce) return;
     const r = stage.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - .5;
     const y = (e.clientY - r.top) / r.height - .5;
-    card.style.transform = `rotateY(${14 + x * 10}deg) rotateX(${3 - y * 8}deg) rotateZ(-2deg)`;
+    card.style.setProperty('--tx', (x * 14).toFixed(1) + 'px');
+    card.style.setProperty('--ty', (y * 10).toFixed(1) + 'px');
+    card.style.setProperty('--rot', (-2 + x * 3).toFixed(2) + 'deg');
   });
-  stage.addEventListener('pointerleave', () => { card.style.transform = ''; });
-
-  // tegels die in een ellips rond de kaart bewegen
-  const orbit = $('.orbit');
-  const tiles = links.map(a => {
-    const t = document.createElement('span');
-    t.className = 'orbit__tile';
-    t.innerHTML = `<img src="${a.dataset.img}" alt="" loading="lazy">`;
-    orbit.appendChild(t);
-    return t;
+  stage.addEventListener('pointerleave', () => {
+    ['--tx', '--ty', '--rot'].forEach(p => card.style.removeProperty(p));
   });
-  let orbitAngle = 0, lastScroll = scrollY;
-  function updateOrbit() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const cx = w * 0.4, cy = h * 0.48, rx = w * 0.36, ry = h * 0.42;
-    tiles.forEach((t, i) => {
-      const a = orbitAngle + (i / tiles.length) * Math.PI * 2;
-      const depth = (Math.sin(a) + 1) / 2;            // 0 = achter, 1 = voor
-      const s = 0.55 + depth * 0.55;
-      const x = cx + Math.cos(a) * rx - 55;
-      const y = cy + Math.sin(a) * ry * 0.6 - 40;
-      t.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
-      t.style.filter = `blur(${(1 - depth) * 6 + (depth > .8 ? 0 : 1.5)}px)`;
-      t.style.zIndex = depth > .62 ? 6 : 1;
-      t.style.opacity = 0.35 + depth * 0.6;
-    });
-  }
 
   /* ---------- diensten: actieve dienst via hover en scroll ---------- */
   const services = $$('.service');
@@ -204,7 +179,7 @@
     services.forEach(x => x.classList.remove('is-active'));
     s.classList.add('is-active');
     media.classList.add('is-switching');
-    setTimeout(() => { mediaImg.src = s.dataset.img; media.classList.remove('is-switching'); }, 300);
+    setTimeout(() => { mediaImg.src = s.dataset.img; media.dataset.fit = s.dataset.fit || 'cover'; media.classList.remove('is-switching'); }, 300);
   }
   services.forEach(s => {
     s.addEventListener('mouseenter', () => { hoverLock = true; setService(s); });
@@ -305,19 +280,10 @@
   /* ---------- hoofdlus ---------- */
   function onScroll() {
     updateHeader();
-    updateStatement();
     updateServices();
     updateFooter();
-  }
-  function loop() {
-    const delta = scrollY - lastScroll;
-    lastScroll = scrollY;
-    if (!reduce) orbitAngle += 0.0025 + delta * 0.0015;
-    updateOrbit();
-    requestAnimationFrame(loop);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
-  requestAnimationFrame(loop);
 })();
