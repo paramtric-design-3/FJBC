@@ -87,6 +87,13 @@ for si, s in enumerate(surfs):
         if len(t) > 16: t = np.linspace(a, b, 16)
         return t
     tu = samples(ku, du, u0, u1); tv = samples(kv, dv, v0, v1)
+    # grote vlakken (vloer, buitenschil) fijner verdelen, zodat randen en trims kloppen
+    C = P[:, :3].reshape(nv, nu, 3)
+    lu = np.linalg.norm(np.diff(C, axis=1), axis=2).sum(1).max() if nu > 1 else 0
+    lv = np.linalg.norm(np.diff(C, axis=0), axis=2).sum(1).max() if nv > 1 else 0
+    nu_need = min(64, int(np.ceil(lu / 1.5)) + 1); nv_need = min(64, int(np.ceil(lv / 1.5)) + 1)
+    if nu_need > len(tu): tu = np.unique(np.concatenate([tu, np.linspace(u0, u1, nu_need)]))
+    if nv_need > len(tv): tv = np.unique(np.concatenate([tv, np.linspace(v0, v1, nv_need)]))
     Bu = basis(ku, du, tu); Bv = basis(kv, dv, tv)
     Hx = np.einsum('vi,ijc,uj->vuc', Bv, H, Bu)
     Wx = np.einsum('vi,ij,uj->vu', Bv, Wg, Bu)

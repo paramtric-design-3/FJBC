@@ -119,13 +119,12 @@
               <span class="card__img"><img src="assets/img/villa.jpg" alt=""></span>
               <span class="card__cta">Bekijk project <span class="arrow-ne"></span></span>
             </a>
+            <!-- draaibaar 3D-model: vervangt de kaart bij een project met data-model -->
+            <figure class="work__model" data-src="assets/models/koepel.bin">
+              <canvas aria-label="3D-model van het koepelpaviljoen, sleep om te draaien" role="img"></canvas>
+              <figcaption class="work__model-cap mono"><span>Koepelpaviljoen, 3D</span><span class="work__model-hint">Sleep om te draaien</span></figcaption>
+            </figure>
           </div>
-
-          <!-- draaibaar 3D-model, omgezet uit Rhino (assets/models/koepel.bin) -->
-          <figure class="work__model" data-src="assets/models/koepel.bin">
-            <canvas aria-label="3D-model van het koepelpaviljoen, sleep om te draaien" role="img"></canvas>
-            <figcaption class="work__model-cap mono"><span>Koepelpaviljoen, 3D</span><span class="work__model-hint">Sleep om te draaien</span></figcaption>
-          </figure>
 
           <div class="work__side">
             <!-- Projectlijst. data-img = beeld op de kaart, data-color = kleurthema per project. -->
@@ -133,7 +132,7 @@
               <li><a href="#werk" class="is-active" data-img="assets/img/villa.jpg" data-color="#D5593E" data-text="Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.">Villa in het groen</a></li>
               <li><a href="#werk" data-img="assets/img/binnenhof.jpg" data-color="#4E6B4A" data-text="Woongebouw rond een binnenhof met bakstenen gevel en een serre op de begane grond. Plaatshouder.">Binnenhof</a></li>
               <li><a href="#werk" data-img="assets/img/zwart-huis.jpg" data-color="#2F3A45" data-text="Klein zwart volume op een grasveld, uitgewerkt als maquette-render. Plaatshouder.">Zwart huis</a></li>
-              <li><a href="#werk" data-img="assets/img/koepel-wit.jpg" data-color="#9A4A32" data-text="Parametrisch koepelpaviljoen met gebogen ribben, opgebouwd in Grasshopper. Plaatshouder.">Koepelpaviljoen</a></li>
+              <li><a href="#werk" data-img="assets/img/koepel-wit.jpg" data-model data-color="#9A4A32" data-text="Parametrisch koepelpaviljoen met gebogen ribben, opgebouwd in Grasshopper. Plaatshouder.">Koepelpaviljoen</a></li>
               <li><a href="#werk" data-img="assets/img/keuken-doorsnede.jpg" data-color="#8C8A7E" data-text="Keukenmeubel in doorsnede en axonometrie, met aansluiting op vloer en wand. Plaatshouder.">Keukendetail</a></li>
             </ul>
             <p class="work__desc">Ontwerp voor een vrijstaande woning met plat dak. Render in Blender. Materiaal, maat en jaartal nog invullen.</p>

@@ -138,6 +138,8 @@
     stage.style.setProperty('--c', a.dataset.color);
     a.closest('ul').style.setProperty('--c', a.dataset.color);
     cardTag.textContent = a.textContent;
+    // project met een 3D-model: het model vervangt de kaart (zie model.js)
+    stage.classList.toggle('is-3d', a.hasAttribute('data-model'));
     card.classList.add('is-switching');
     desc.style.opacity = 0;
     setTimeout(() => {

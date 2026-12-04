@@ -1,7 +1,8 @@
 /* =========================================================
    FJBC — draaibaar 3D-model in "Uitgelicht werk"
    Eigen WebGL2-weergave, geen bibliotheken.
-   Model: assets/models/koepel.bin (omgezet uit Rhino, 150.000 driehoeken).
+   Model: assets/models/koepel.bin (omgezet uit Rhino, alle lagen, 200.000 driehoeken).
+   Het model vervangt de kaart zodra een project met data-model actief is.
    Slepen draait het model; zonder interactie draait het langzaam rond.
    ========================================================= */
 (() => {
@@ -11,11 +12,16 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let started = false;
 
-  // pas laden zodra de sectie bijna in beeld is, en alleen als het vlak zichtbaar is (niet op mobiel)
-  const io = new IntersectionObserver(e => {
-    if (e[0].isIntersecting && !started && wrap.offsetWidth > 0) { started = true; io.disconnect(); init(); }
-  }, { rootMargin: '400px 0px' });
-  io.observe(wrap);
+  const stage = wrap.closest('.work__stage');
+  const active = () => stage.classList.contains('is-3d');
+  // pas laden als het project met het model voor het eerst gekozen wordt
+  const mo = new MutationObserver(() => {
+    if (active() && !started) { started = true; init(); }
+    const ready = stage.classList.contains('is-3d-ready');
+    if (active() && wrap.classList.contains('is-ready') && !ready) stage.classList.add('is-3d-ready');
+    if (!active() && ready) stage.classList.remove('is-3d-ready');
+  });
+  mo.observe(stage, { attributes: true, attributeFilter: ['class'] });
 
   async function init() {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
@@ -95,6 +101,7 @@
 
     function frame(now) {
       const dt = Math.min(50, now - last); last = now;
+      if (!active()) { if (visible) requestAnimationFrame(frame); return; }
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -125,7 +132,7 @@
       gl.uniformMatrix4fv(gl.getUniformLocation(P, 'model'), false, model);
       gl.drawElements(gl.TRIANGLES, nf * 3, gl.UNSIGNED_INT, 0);
 
-      wrap.classList.add('is-ready');
+      if (!wrap.classList.contains('is-ready')) { wrap.classList.add('is-ready'); stage.classList.add('is-3d-ready'); }
       if (visible) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
