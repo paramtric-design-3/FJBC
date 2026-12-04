@@ -94,8 +94,26 @@
     const r = statement.getBoundingClientRect();
     // 0 wanneer de sectie onderin binnenkomt, 1 wanneer de tekst in het midden staat
     const p = clamp((innerHeight * 0.95 - r.top) / (innerHeight * 0.55));
-    statement.style.setProperty('--p', reduce ? 1 : p.toFixed(3));
+    const v = reduce ? 1 : p;
+    statement.style.setProperty('--p', v.toFixed(3));
+    // breedte van elk woordvak schuift mee van oud naar nieuw woord, zodat er geen gat blijft
+    swaps.forEach(s => {
+      const wide = Math.max(s.old, s.neu);
+      const t = clamp((v - 0.5) / 0.5);
+      s.el.style.width = (wide + (s.neu - wide) * t) + 'px';
+    });
   }
+  const swaps = $$('.swap').map(el => ({ el, old: 0, neu: 0 }));
+  function measureSwaps() {
+    swaps.forEach(s => {
+      s.el.style.width = '';
+      s.old = $('.swap__old', s.el).getBoundingClientRect().width;
+      s.neu = $('.swap__new', s.el).getBoundingClientRect().width;
+    });
+  }
+  measureSwaps();
+  if (document.fonts) document.fonts.ready.then(() => { measureSwaps(); updateStatement(); });
+  addEventListener('resize', () => { measureSwaps(); updateStatement(); });
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver(entries => {
@@ -264,8 +282,13 @@
 
   /* ---------- footer: klok, jaartal en schaduw bij onthullen ---------- */
   const clock = $('.clock');
+  const tz = $('.tz');
   function tickClock() {
-    clock.textContent = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }).format(new Date());
+    const now = new Date();
+    clock.textContent = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }).format(now);
+    // CET in de winter, CEST in de zomer
+    const part = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', timeZoneName: 'short' }).formatToParts(now).find(x => x.type === 'timeZoneName');
+    if (tz && part) tz.textContent = part.value.replace('GMT+1', 'CET').replace('GMT+2', 'CEST');
   }
   tickClock(); setInterval(tickClock, 15000);
   $('.year').textContent = new Date().getFullYear();

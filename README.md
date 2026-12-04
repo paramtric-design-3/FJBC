@@ -10,6 +10,7 @@ De opbouw, het grid, de typografische hiërarchie en de interacties volgen het v
 public/
   index.html          homepage
   404.html            pagina voor onbekende adressen
+  privacy.html        privacyverklaring
   assets/css/style.css  kleuren, maten en lettertypes staan bovenin onder :root
   assets/js/main.js     interacties, per onderdeel los te verwijderen
   assets/img/           beeld (eigen werk uit het moodboard, nog plaatshouders)
@@ -19,7 +20,7 @@ wrangler.jsonc        Cloudflare Workers-config, serveert de map public/
 
 ## Aanpassen
 
-Projecten in de hero staan als `<figure class="hero__slide">` in `index.html`, met naam, jaartal en kleur als `data-`attributen. De projectlijst onder "Uitgelicht werk" werkt op dezelfde manier: `data-img` is het beeld op de kaart, `data-color` het kleurthema van dat project en `data-text` de korte omschrijving. Diensten, citaten en de footer staan als gewone HTML in dezelfde file. Teksten die nog vervangen moeten worden zijn als plaatshouder gemarkeerd, net als het e-mailadres `hallo@fjbc.nl` en de citaten.
+Projecten in de hero staan als `<figure class="hero__slide">` in `index.html`, met naam, jaartal en kleur als `data-`attributen. De projectlijst onder "Uitgelicht werk" werkt op dezelfde manier: `data-img` is het beeld op de kaart, `data-color` het kleurthema van dat project en `data-text` de korte omschrijving. Diensten, citaten en de footer staan als gewone HTML in dezelfde file. Teksten die nog vervangen moeten worden zijn als plaatshouder gemarkeerd, net als het e-mailadres `hallo@fjbc-commissaris.com` en de citaten.
 
 ## Lokaal bekijken
 
