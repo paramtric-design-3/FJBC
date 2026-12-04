@@ -13,6 +13,7 @@ public/
   privacy.html        privacyverklaring
   assets/css/style.css  kleuren, maten en lettertypes staan bovenin onder :root
   assets/js/main.js     interacties, per onderdeel los te verwijderen
+  assets/js/intro.js    intro met het logo, eenmaal per sessie
   assets/img/           beeld (eigen werk uit het moodboard, nog plaatshouders)
   assets/fonts/         BDO Grotesk en Geist Mono (woff2)
 wrangler.jsonc        Cloudflare Workers-config, serveert de map public/
@@ -33,6 +34,10 @@ Elke build draait `node tools/check-images.mjs`. Het script meet de breedte van 
 | Beeld naast diensten | 1000 px | 1600 px breed |
 
 Renders worden opgeslagen als JPEG met kwaliteit 85 tot 90, of als PNG. In Blender staat dit onder Output Properties, Resolution: 3840 × 2160 px op 100 %.
+
+## Intro
+
+Bij het eerste bezoek in een sessie vouwt het oranje blok open, rollen de letters op hun plek en schuift het merk naar het logo in de header. Klikken of Escape slaat de intro over. Bij `prefers-reduced-motion` staat het merk direct stil. Opnieuw afspelen kan met `fjbcIntro(true)` in de console. Verwijderen: `intro.js`, de twee scriptregels in de `<head>` van `index.html` en het blok "intro" onderaan `style.css`.
 
 ## Lokaal bekijken
 
