@@ -9,12 +9,14 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{if(!sessionStorage.getItem('fjbc-intro'))document.documentElement.classList.add('fjbc-pre')}catch(e){}</script>
+  <script src="assets/js/intro.js" defer></script>
 </head>
 <body>
 
   <!-- ============ HEADER ============ -->
   <header class="nav" data-theme="light">
-    <a href="#top" class="nav__logo" aria-label="FJBC, naar boven"><span class="mark"></span></a>
+    <a href="#top" class="nav__logo" aria-label="FJBC, naar boven"><span class="mark" data-fjbc-logo></span></a>
     <div class="nav__actions">
       <a href="#contact" class="btn nav__cta">Plan een gesprek <span class="btn__icon" aria-hidden="true"></span></a>
       <button class="nav__toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">

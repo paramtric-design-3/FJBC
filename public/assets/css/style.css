@@ -485,3 +485,41 @@ ul, ol { list-style: none; }
 .legal__body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .legal__date { font-size: .8rem; color: var(--ink-50); }
 @media (max-width: 900px) { .legal h1, .legal__body { grid-column: 1 / -1; } }
+
+/* ---------- intro (assets/js/intro.js) ----------
+   Eenmaal per sessie. Kleuren volgen :root. Te verwijderen met dit blok. */
+html.fjbc-pre body::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: var(--bg); animation: fj-pre-off 0s 4s forwards; }
+@keyframes fj-pre-off { to { visibility: hidden; } } /* vangnet als intro.js niet laadt */
+html.fjbc-on [data-fjbc-logo] { visibility: hidden; }
+#fjbc-intro { --L: min(34vmin, 240px); --ease-in-out: cubic-bezier(.76, 0, .24, 1); position: fixed; inset: 0; z-index: 9999; cursor: pointer; }
+#fjbc-intro .curtain { position: absolute; inset: 0; background: var(--bg); transition: transform 1s var(--ease-in-out); }
+#fjbc-intro .mark {
+  position: absolute; left: calc(50% - var(--L) / 2); top: calc(50% - var(--L) / 2);
+  width: var(--L); height: var(--L); transform-origin: 0 0;
+  transition: transform 1s var(--ease-in-out);
+}
+#fjbc-intro svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#fjbc-intro .sq { fill: var(--accent); transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0, .01); animation: fj-ext 1.25s forwards; transition: opacity .45s .4s; }
+#fjbc-intro .reels { fill: #fff; transition: fill .45s .45s; }
+#fjbc-intro .trk { transform: translateY(var(--s)); opacity: 0; animation: fj-reel 1.5s var(--d) cubic-bezier(.45, .05, .1, 1) forwards, fj-in .12s var(--d) forwards; }
+#fjbc-intro .count, #fjbc-intro .skip {
+  position: absolute; bottom: 20px; font: 11px/1 var(--mono); letter-spacing: .12em;
+  color: var(--accent); transition: opacity .3s;
+}
+#fjbc-intro .count { left: var(--gutter); }
+#fjbc-intro .skip { right: var(--gutter); opacity: .6; }
+#fjbc-intro.done .sq, #fjbc-intro.done .trk { animation: none; opacity: 1; transform: none; }
+#fjbc-intro.out { pointer-events: none; }
+#fjbc-intro.out .curtain { transform: translateY(-100%); }
+#fjbc-intro.out .sq, #fjbc-intro.out .count, #fjbc-intro.out .skip { opacity: 0; }
+@keyframes fj-ext {
+  0%   { transform: scale(0, .012); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  55%  { transform: scale(1, .012); animation-timing-function: cubic-bezier(.8, 0, .2, 1); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes fj-reel { to { transform: none; opacity: 1; } }
+@keyframes fj-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #fjbc-intro .sq, #fjbc-intro .trk { animation: none; opacity: 1; transform: none; }
+  #fjbc-intro .curtain, #fjbc-intro .mark, #fjbc-intro .reels { transition-duration: .01s; }
+}
