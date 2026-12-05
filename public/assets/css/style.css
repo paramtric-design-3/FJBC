@@ -369,13 +369,7 @@ ul, ol { list-style: none; }
 /* ---------- cta ---------- */
 .cta { padding: 6vh 0 22vh; position: relative; z-index: 2; background: var(--bg); }
 .cta__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); padding-inline: var(--gutter); align-items: center; }
-.cta__text { grid-column: 2 / 7; display: grid; justify-items: start; gap: 34px; }
-.ascii {
-  grid-column: 8 / 12; justify-self: center; margin: 0;
-  font-size: clamp(5px, .62vw, 9px); line-height: 1.12; letter-spacing: .02em;
-  color: var(--ink); white-space: pre; user-select: none;
-}
-.ascii .hot { color: var(--accent); }
+.cta__text { grid-column: 2 / 9; display: grid; justify-items: start; gap: 34px; }
 
 /* ---------- footer (komt onder de pagina vandaan) ---------- */
 .footer {
@@ -435,8 +429,7 @@ ul, ol { list-style: none; }
   .avatar { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
   .tools__list { grid-template-columns: 1fr 1fr; row-gap: 20px; padding: 0; }
   .cta__inner { grid-template-columns: 1fr; row-gap: 50px; }
-  .cta__text, .ascii { grid-column: 1; }
-  .ascii { font-size: 1.45vw; justify-self: start; }
+  .cta__text { grid-column: 1; }
   .footer { padding-top: 16vh; }
   .footer__cols { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .footer__cols > div:first-child { grid-column: 1 / -1; }

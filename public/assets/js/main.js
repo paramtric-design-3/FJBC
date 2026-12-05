@@ -206,35 +206,6 @@
     setService(services[i]);
   }
 
-  /* ---------- ascii-logo: letters reageren op de muis ---------- */
-  const ascii = $('.ascii');
-  if (ascii && !reduce) {
-    const lines = ascii.textContent.split('\n');
-    ascii.innerHTML = lines.map((l, y) =>
-      [...l].map((c, x) => c === ' ' ? ' ' : `<span data-c="${c}" data-x="${x}" data-y="${y}">${c}</span>`).join('')
-    ).join('\n');
-    const chars = $$('span', ascii);
-    const pool = 'fjbc01;:.';
-    ascii.addEventListener('pointermove', e => {
-      const r = ascii.getBoundingClientRect();
-      const cw = r.width / Math.max(...lines.map(l => l.length));
-      const ch = r.height / lines.length;
-      const mx = (e.clientX - r.left) / cw, my = (e.clientY - r.top) / ch;
-      chars.forEach(s => {
-        const dx = s.dataset.x - mx, dy = (s.dataset.y - my) * 2;
-        const near = dx * dx + dy * dy < 36;
-        if (near) {
-          s.textContent = pool[(Math.random() * pool.length) | 0];
-          s.classList.add('hot');
-        } else if (s.classList.contains('hot')) {
-          s.textContent = s.dataset.c;
-          s.classList.remove('hot');
-        }
-      });
-    });
-    ascii.addEventListener('pointerleave', () => chars.forEach(s => { s.textContent = s.dataset.c; s.classList.remove('hot'); }));
-  }
-
   /* ---------- footer: klok, jaartal en schaduw bij onthullen ---------- */
   const clock = $('.clock');
   const tz = $('.tz');
