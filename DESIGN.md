@@ -240,7 +240,7 @@ Lijnen zijn 1 px in Inkt 15 %. Ze scheiden regels in de projectlijst, het menu e
 - Logo links, knop "Plan een gesprek" en menuknop rechts. Het logo is het FJBC-merk als masker, clamp(36px, 2,6vw, 52px) breed, in de huidige tekstkleur. De menuknop bestaat uit twee lijnen van 1,5 px die bij openen een kruis vormen.
 
 ### Menu
-- Een paneel van maximaal 480 px rechts, onder de pagina. De pagina schuift 480 px naar links in 0,9 s en krijgt een donker kader. Links verschijnen na elkaar met 0,06 s vertraging. De actieve link en de link onder de muis krijgen een oranje vlak met witte tekst.
+- Een paneel van maximaal 480 px rechts, onder de pagina. De pagina schuift 480 px naar links in 0,9 s en krijgt een donker kader. Links verschijnen na elkaar met 0,06 s vertraging. De actieve link en de link onder de muis krijgen een oranje vlak met witte tekst. Onder 900 px schuift de pagina niet; het menu verschijnt over de volle breedte en komt in 0,35 s op via dekking.
 
 ### Projectlijst en projectkaart
 - Een lijst met haarlijnen ertussen. De actieve regel schuift 16 px naar rechts en krijgt een stip in de projectkleur. Links ervan ligt een stapel van drie kaarten in verhouding 4:5. De voorste kaart volgt de muis en de achterste kaarten waaieren uit bij hover. Bij een project met een 3D-model vervangt een draaibaar model de stapel.
