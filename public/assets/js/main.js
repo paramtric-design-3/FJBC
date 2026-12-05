@@ -195,10 +195,11 @@
   services.forEach(s => {
     s.addEventListener('mouseenter', () => { hoverLock = true; setService(s); });
     s.addEventListener('mouseleave', () => { hoverLock = false; });
-    s.addEventListener('click', () => setService(s));
+    s.addEventListener('click', () => { if (!mobile.matches) setService(s); });
   });
+  const mobile = matchMedia('(max-width: 900px)');
   function updateServices() {
-    if (hoverLock) return;
+    if (hoverLock || mobile.matches) return; // op mobiel staan alle diensten open
     const list = $('.services__list').getBoundingClientRect();
     if (list.bottom < 0 || list.top > innerHeight) return;
     const p = clamp((innerHeight * 0.55 - list.top) / list.height);

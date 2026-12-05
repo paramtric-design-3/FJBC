@@ -426,6 +426,13 @@ ul, ol { list-style: none; }
   .service { grid-template-columns: 44px 1fr; }
   .service__title { font-size: clamp(1.9rem, 8vw, 3rem); }
   .service__num { padding-top: .9em; }
+  /* mobiel: alle diensten open en stil, geen wisselen tijdens scrollen */
+  .services { padding: 10vh 0 8vh; }
+  .services__eyebrow { margin-bottom: 32px; }
+  .service { cursor: default; padding-bottom: 22px; }
+  .service .service__title, .service .service__num { color: var(--ink); }
+  .service .service__body { grid-template-rows: 1fr; transition: none; }
+  .service .service__body > p { opacity: 1; padding: 8px 0 0; transition: none; }
   .avatar { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
   .tools__list { grid-template-columns: 1fr 1fr; row-gap: 20px; padding: 0; }
   .cta__inner { grid-template-columns: 1fr; row-gap: 50px; }
