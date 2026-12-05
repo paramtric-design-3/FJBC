@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FJBC | Shop</title>
-  <meta name="description" content="Prints, detailsets en Grasshopper-scripts van FJBC.">
+  <meta name="description" content="Objectbibliotheken en scripts voor Rhino, Grasshopper en Revit van FJBC.">
   <link rel="preload" href="assets/fonts/BDOGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
@@ -53,104 +53,104 @@
       <!-- ============ KOP ============ -->
       <section class="shop__head grid">
         <p class="shop__label"><span class="dot"></span> Shop</p>
-        <h1 class="display shop__title">Prints, details en scripts uit het eigen werk.</h1>
-        <p class="shop__intro">Elke print is gedrukt op 310 g mat papier. Digitale bestanden komen direct na betaling per e-mail. Alle producten en prijzen hieronder zijn nog plaatshouders.</p>
+        <h1 class="display shop__title">Assets en helpers uit het eigen werk.</h1>
+        <p class="shop__intro">Assets zijn objectbibliotheken voor Rhino en Revit. Helpers zijn scripts die terugkerend werk in Rhino, Grasshopper en Revit overnemen. Alles is digitaal en komt na betaling per e-mail. Producten en prijzen zijn nog plaatshouders.</p>
       </section>
 
       <!-- ============ FILTER ============ -->
       <div class="shop__filter" role="toolbar" aria-label="Filter op soort">
         <button class="is-active" data-filter="alle">Alle <span class="mono">(6)</span></button>
-        <button data-filter="print">Prints <span class="mono">(3)</span></button>
-        <button data-filter="digitaal">Digitaal <span class="mono">(3)</span></button>
+        <button data-filter="asset">Assets <span class="mono">(3)</span></button>
+        <button data-filter="helper">Helpers <span class="mono">(3)</span></button>
       </div>
 
       <!-- ============ PRODUCTEN ============
            Per product:
-           data-soort   print of digitaal (voor het filter)
+           data-soort   asset of helper (voor het filter)
            data-betaal  betaallink, bijvoorbeeld een Stripe Payment Link.
                         Leeg laten: de knop opent dan een e-mail met de bestelling. -->
       <ul class="products">
-        <li class="product reveal" data-soort="print" data-betaal="">
+        <li class="product reveal" data-soort="asset" data-betaal="">
           <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
-            <img src="assets/img/koepel-schets.jpg" alt="" loading="lazy">
-            <span class="product__tag">Print</span>
+            <img src="assets/img/keuken-axo.jpg" alt="" loading="lazy">
+            <span class="product__tag">Asset</span>
           </a>
           <div class="product__info">
-            <h2 class="product__name">Koepelpaviljoen, schets</h2>
-            <p class="product__price mono">€ 85</p>
-          </div>
-          <p class="product__spec mono">A2 · 420 × 594 mm · mat 310 g</p>
-          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
-        </li>
-        <li class="product reveal" data-soort="print" data-betaal="">
-          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
-            <img src="assets/img/villa.jpg" alt="" loading="lazy">
-            <span class="product__tag">Print</span>
-          </a>
-          <div class="product__info">
-            <h2 class="product__name">Villa in het groen</h2>
-            <p class="product__price mono">€ 95</p>
-          </div>
-          <p class="product__spec mono">50 × 40 cm · mat 310 g</p>
-          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
-        </li>
-        <li class="product reveal" data-soort="print" data-betaal="">
-          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
-            <img src="assets/img/keuken-doorsnede.jpg" alt="" loading="lazy">
-            <span class="product__tag">Print</span>
-          </a>
-          <div class="product__info">
-            <h2 class="product__name">Keukenmeubel, doorsnede</h2>
-            <p class="product__price mono">€ 45</p>
-          </div>
-          <p class="product__spec mono">A3 · 297 × 420 mm · mat 310 g</p>
-          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
-        </li>
-        <li class="product reveal" data-soort="digitaal" data-betaal="">
-          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
-            <img src="assets/img/boomstructuur-a.jpg" alt="" loading="lazy">
-            <span class="product__tag">Digitaal</span>
-          </a>
-          <div class="product__info">
-            <h2 class="product__name">Boomstructuur, Grasshopper</h2>
+            <h2 class="product__name">Meubelbibliotheek</h2>
             <p class="product__price mono">€ 29</p>
           </div>
-          <p class="product__spec mono">.gh · Rhino 8 · met uitleg in PDF</p>
+          <p class="product__spec mono">40 objecten · .3dm en .obj · Rhino 8</p>
           <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
         </li>
-        <li class="product reveal" data-soort="digitaal" data-betaal="">
+        <li class="product reveal" data-soort="asset" data-betaal="">
           <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
             <img src="assets/img/detail-doorsnede.jpg" alt="" loading="lazy">
-            <span class="product__tag">Digitaal</span>
+            <span class="product__tag">Asset</span>
           </a>
           <div class="product__info">
-            <h2 class="product__name">Detailset vloer en wand</h2>
+            <h2 class="product__name">Detailbibliotheek vloer en wand</h2>
             <p class="product__price mono">€ 39</p>
           </div>
-          <p class="product__spec mono">12 details · 1:5 · PDF en DWG</p>
+          <p class="product__spec mono">12 details · 1:5 · DWG en PDF</p>
           <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
         </li>
-        <li class="product reveal" data-soort="digitaal" data-betaal="">
-          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
-            <img src="assets/img/koepel-wit.jpg" alt="" loading="lazy">
-            <span class="product__tag">Digitaal</span>
+        <li class="product reveal" data-soort="asset" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/boomstructuur-a.jpg" alt="" loading="lazy">
+            <span class="product__tag">Asset</span>
           </a>
           <div class="product__info">
-            <h2 class="product__name">Koepelribben, Grasshopper</h2>
+            <h2 class="product__name">Boomstructuren</h2>
             <p class="product__price mono">€ 35</p>
           </div>
-          <p class="product__spec mono">.gh · Rhino 8 · parameters voor straal en ribben</p>
+          <p class="product__spec mono">8 modellen · .3dm · Rhino 8</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="helper" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/koepel-wit.jpg" alt="" loading="lazy">
+            <span class="product__tag">Helper</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Koepelribben</h2>
+            <p class="product__price mono">€ 35</p>
+          </div>
+          <p class="product__spec mono">Grasshopper · parameters voor straal en ribben</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="helper" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true" data-fit="contain">
+            <img src="assets/img/keuken-doorsnede.jpg" alt="" loading="lazy">
+            <span class="product__tag">Helper</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Revit-familiecontrole</h2>
+            <p class="product__price mono">€ 19</p>
+          </div>
+          <p class="product__spec mono">Dynamo · Revit 2025 · controleert namen en parameters</p>
+          <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
+        </li>
+        <li class="product reveal" data-soort="helper" data-betaal="">
+          <a class="product__media" href="#" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/boomstructuur-b.jpg" alt="" loading="lazy">
+            <span class="product__tag">Helper</span>
+          </a>
+          <div class="product__info">
+            <h2 class="product__name">Webexport</h2>
+            <p class="product__price mono">€ 15</p>
+          </div>
+          <p class="product__spec mono">Python · Rhino 8 · exporteert lagen als .glb</p>
           <a class="btn product__buy" href="#">Bestellen <span class="btn__icon" aria-hidden="true"></span></a>
         </li>
       </ul>
 
       <!-- ============ LEVERING ============ -->
       <section class="intro grid shop__terms">
-        <p class="intro__label"><span class="dot"></span> Levering en betaling</p>
+        <p class="intro__label"><span class="dot"></span> Levering en licentie</p>
         <div class="intro__body">
-          <p>Prints worden binnen vijf werkdagen verstuurd in een kartonnen koker. Verzending binnen Nederland is inbegrepen.</p>
-          <p>Digitale bestanden komen direct na betaling per e-mail. Ze zijn bedoeld voor eigen gebruik en niet voor doorverkoop.</p>
-          <p>Een vraag over een product of een print op een ander formaat kan naar <a href="mailto:hallo@fjbc-commissaris.com">hallo@fjbc-commissaris.com</a>.</p>
+          <p>Na betaling komt binnen één werkdag een e-mail met de bestanden en een korte uitleg in PDF.</p>
+          <p>Bij elk product staan de software en de versie waarmee het getest is. Een licentie geldt voor één persoon en is niet bedoeld voor doorverkoop.</p>
+          <p>Een vraag over een product of een andere softwareversie kan naar <a href="mailto:hallo@fjbc-commissaris.com">hallo@fjbc-commissaris.com</a>.</p>
         </div>
       </section>
 
