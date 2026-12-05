@@ -1,0 +1,90 @@
+/* =========================================================
+   FJBC — design tokens
+   Volledige set tokens van de site, beschreven in DESIGN.md.
+   De namen en waarden zijn gelijk aan :root in style.css.
+   Nieuwe tokens (ink-70, white, media-empty, radius, space,
+   duur, breekpunten) staan hier en nog niet in style.css.
+   Wie een waarde wijzigt, past beide bestanden aan.
+   ========================================================= */
+
+:root {
+  /* ---------- kleur ---------- */
+  --bg: #EAEAEA;                    /* tekenpapier, ondergrond van alles */
+  --ink: #131313;                   /* inkt, tekst, contrast 15,4:1 op --bg */
+  --ink-70: rgba(19, 19, 19, .7);   /* specificaties, bijschriften, 6,3:1 */
+  --ink-50: rgba(19, 19, 19, .5);   /* labels en nummers, 3,4:1, alleen bijzaken */
+  --ink-15: rgba(19, 19, 19, .15);  /* haarlijnen en randen */
+  --dark: #131313;                  /* donkere knoppen en vlakken */
+  --accent: #D5593E;                /* oranje, alleen status en merk */
+  --green: #4E6B4A;                 /* groen uit het moodboard, nog zonder rol */
+  --white: #FFFFFF;                 /* tekst op beeld en op oranje, achtergrond tekeningen */
+  --media-empty: #D6D6D6;           /* beeldvlak voordat het beeld laadt */
+
+  /* ---------- letter ---------- */
+  --sans: "BDO Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  --fs-mono-s: 0.7rem;                         /* sleutels, teller in de intro */
+  --fs-tag: 0.75rem;                           /* tags */
+  --fs-xs: 0.875rem;                           /* 14px labels */
+  --fs-s: 1rem;                                /* basistekst */
+  --fs-m: 1.25rem;                             /* 20px lopende tekst */
+  --fs-menu: 2.2rem;                           /* menulinks */
+  --fs-l: clamp(1.4rem, 2vw, 2.2rem);          /* hero-intro */
+  --fs-xl: clamp(2.4rem, 4vw, 4.6rem);         /* koppen */
+  --fs-xxl: clamp(2.6rem, 4.72vw, 5.4rem);     /* dienstentitels */
+  --fs-footer: 37vw;                           /* het woord FJBC in de footer */
+
+  --lh-tight: 1;
+  --lh-display: 1.08;
+  --lh-snug: 1.35;
+  --lh-text: 1.4;
+  --lh-body: 1.5;
+
+  /* ---------- ruimte ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+  --space-7: 32px;
+  --space-8: 72px;
+  --section: 14vh;                             /* ruimte tussen secties */
+  --section-l: 22vh;                           /* rond stelling en afsluiting */
+
+  /* ---------- grid ---------- */
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --col-gap: 20px;
+  --columns: 12;
+  --menu-w: min(480px, 100vw);
+  --header-h: 90px;                            /* scroll-margin onder de vaste header */
+  /* breekpunten (alleen ter informatie, CSS-variabelen werken niet in @media):
+     900px  grid naar één kolom, diensten open
+     560px  shop naar één product per rij */
+
+  /* ---------- vorm ---------- */
+  --radius-hair: 2px;                          /* menulink, pijlblokje, focusrand */
+  --radius-sm: 3px;                            /* knoppen, tags */
+  --radius-md: 4px;                            /* beeldvlakken, filterknoppen */
+  --radius-lg: 6px;                            /* projectkaarten */
+  --radius-frame: 10px;                        /* kader rond de pagina bij open menu */
+  --line: 1px solid var(--ink-15);             /* haarlijn */
+
+  /* ---------- schaduw, alleen voor losse kaarten ---------- */
+  --shadow-card: 0 30px 60px -30px rgba(0, 0, 0, .45);
+  --shadow-card-back: 0 20px 40px -24px rgba(0, 0, 0, .35);
+  --shadow-label: 0 8px 20px -6px rgba(0, 0, 0, .3);
+
+  /* ---------- beweging ---------- */
+  --ease: cubic-bezier(.625, .05, 0, 1);       /* hoofdcurve, alles wat schuift */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);     /* binnenkomen, kaarten, beelden */
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1); /* alleen de intro */
+  --dur-color: .3s;
+  --dur-move: .45s;
+  --dur-panel: .9s;
+  --dur-hero: 1.2s;
+  --hero-slide: 6s;
+}

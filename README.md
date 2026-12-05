@@ -12,12 +12,17 @@ public/
   404.html            pagina voor onbekende adressen
   privacy.html        privacyverklaring
   assets/css/style.css  kleuren, maten en lettertypes staan bovenin onder :root
+  assets/css/tokens.css volledige set design tokens, zie DESIGN.md
   assets/js/main.js     interacties, per onderdeel los te verwijderen
   assets/js/intro.js    intro met het logo, eenmaal per sessie
   assets/img/           beeld (eigen werk uit het moodboard, nog plaatshouders)
   assets/fonts/         BDO Grotesk en Geist Mono (woff2)
 wrangler.jsonc        Cloudflare Workers-config, serveert de map public/
 ```
+
+## Design system
+
+Kleur, letter, grid, componenten, beweging, beeldeisen en tone of voice staan in [DESIGN.md](DESIGN.md). De tokens staan als CSS in `public/assets/css/tokens.css`.
 
 ## Aanpassen
 

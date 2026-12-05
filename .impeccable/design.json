@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T08:40:24.399487Z",
+  "title": "Design System: FJBC",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Tekenpapier"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Inkt"
+      },
+      "ink-70": {
+        "role": "neutral",
+        "displayName": "Inkt 70 %"
+      },
+      "ink-50": {
+        "role": "neutral",
+        "displayName": "Inkt 50 %"
+      },
+      "ink-15": {
+        "role": "neutral",
+        "displayName": "Inkt 15 %, haarlijn"
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Inkt, vlak"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Moodboard-oranje",
+        "tonalRamp": [
+          "#3b130b",
+          "#5e2014",
+          "#86301f",
+          "#ad432c",
+          "#d5593e",
+          "#e07f69",
+          "#eba898",
+          "#f6d3cb"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Moodboard-groen"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Wit"
+      },
+      "media-empty": {
+        "role": "neutral",
+        "displayName": "Leeg beeldvlak"
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 30px 60px -30px rgba(0,0,0,.45)",
+        "purpose": "Voorste projectkaart."
+      },
+      {
+        "name": "card-back",
+        "value": "0 20px 40px -24px rgba(0,0,0,.35)",
+        "purpose": "Kaarten in de stapel."
+      },
+      {
+        "name": "label",
+        "value": "0 8px 20px -6px rgba(0,0,0,.3)",
+        "purpose": "Label en knop op een kaart."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.625,.05,0,1)",
+        "purpose": "Hoofdcurve voor alles wat schuift."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Binnenkomen bij scrollen, kaarten, beelden."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(.76,0,.24,1)",
+        "purpose": "Alleen de intro."
+      },
+      {
+        "name": "dur-color",
+        "value": ".3s",
+        "purpose": "Kleurwissel."
+      },
+      {
+        "name": "dur-move",
+        "value": ".45s",
+        "purpose": "Kleine verschuivingen."
+      },
+      {
+        "name": "dur-panel",
+        "value": ".9s",
+        "purpose": "Menu, woordwissel, kaarten."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobiel",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Knop",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Donkere knop met schuivend pijlblokje; hover oranje.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Plan een gesprek <span class=\"ds-btn__i\"></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 14px;background:#131313;color:#EAEAEA;font:500 .95rem/1 'BDO Grotesk',Arial,sans-serif;border-radius:3px;text-decoration:none;transition:background-color .3s cubic-bezier(.625,.05,0,1)}.ds-btn:hover{background:#D5593E}.ds-btn:focus-visible{outline:2px solid #D5593E;outline-offset:3px}.ds-btn__i{width:16px;height:16px;background:#EAEAEA;border-radius:2px}"
+    },
+    {
+      "name": "Filterknop",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Filter in de shop met aantal in mono.",
+      "html": "<button class=\"ds-chip ds-chip--on\">Alle <span>(6)</span></button> <button class=\"ds-chip\">Assets <span>(3)</span></button>",
+      "css": ".ds-chip{padding:8px 14px;border:0;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px rgba(19,19,19,.15);font:.875rem 'BDO Grotesk',Arial,sans-serif;color:#131313;cursor:pointer;transition:background-color .3s,color .3s,box-shadow .3s}.ds-chip span{font-family:'Geist Mono',monospace;opacity:.75}.ds-chip:hover{box-shadow:inset 0 0 0 1px #131313}.ds-chip--on{background:#131313;color:#EAEAEA;box-shadow:none}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Oranje label op beeld.",
+      "html": "<span class=\"ds-tag\">Asset</span>",
+      "css": ".ds-tag{display:inline-block;padding:5px 9px;border-radius:3px;background:#D5593E;color:#fff;font:.75rem/1 'BDO Grotesk',Arial,sans-serif;text-transform:uppercase}"
+    },
+    {
+      "name": "Menu",
+      "kind": "nav",
+      "refersTo": "menu-link-active",
+      "description": "Menulinks; actief en hover op oranje vlak.",
+      "html": "<ul class=\"ds-menu\"><li><a class=\"on\" href=\"#\">Home</a></li><li><a href=\"#\">Werk</a></li><li><a href=\"#\">Shop</a></li></ul>",
+      "css": ".ds-menu{list-style:none;margin:0;padding:0}.ds-menu a{display:block;padding:4px 10px;border-radius:2px;font:2.2rem/1.15 'BDO Grotesk',Arial,sans-serif;color:#131313;text-decoration:none;transition:background-color .3s,color .3s}.ds-menu a.on,.ds-menu a:hover{background:#D5593E;color:#fff}"
+    },
+    {
+      "name": "Shopkaart",
+      "kind": "card",
+      "refersTo": "product-media",
+      "description": "Product met beeld 4:5, naam, prijs in mono en specificatie.",
+      "html": "<div class=\"ds-prod\"><div class=\"ds-prod__m\"></div><div class=\"ds-prod__i\"><b>Meubelbibliotheek</b><span>€ 29</span></div><p>40 objecten · .3dm en .obj · Rhino 8</p></div>",
+      "css": ".ds-prod{width:240px;font-family:'BDO Grotesk',Arial,sans-serif;color:#131313}.ds-prod__m{aspect-ratio:4/5;border-radius:4px;background:#D6D6D6;margin-bottom:18px}.ds-prod__i{display:flex;justify-content:space-between;align-items:baseline}.ds-prod__i b{font-weight:400;font-size:1.25rem}.ds-prod__i span,.ds-prod p{font-family:'Geist Mono',monospace}.ds-prod p{margin:6px 0 0;font-size:.8rem;color:rgba(19,19,19,.7)}"
+    },
+    {
+      "name": "Projectlijst",
+      "kind": "custom",
+      "description": "Lijst met haarlijnen; actieve regel schuift in met een stip.",
+      "html": "<ul class=\"ds-list\"><li><a class=\"on\" href=\"#\">Nexum</a></li><li><a href=\"#\">Villa in het groen</a></li></ul>",
+      "css": ".ds-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(19,19,19,.15);width:280px;font-family:'BDO Grotesk',Arial,sans-serif}.ds-list li{border-bottom:1px solid rgba(19,19,19,.15)}.ds-list a{position:relative;display:block;padding:11px 0;color:#131313;text-decoration:none;transition:padding .45s cubic-bezier(.625,.05,0,1)}.ds-list a.on{padding-left:16px}.ds-list a.on::before{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#D5593E}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Het tekenblad",
+    "overview": "De site gedraagt zich als een vel tekenpapier: lichtgrijze ondergrond, bijna zwarte tekst, één oranje accent. Hoekmarkeringen, haarlijnen en cijfers in mono verwijzen naar maatvoering en bestektekeningen. Het beeld draagt de pagina; beweging is traag en precies.",
+    "keyCharacteristics": [
+      "Lichtgrijze ondergrond, bijna zwarte tekst, één oranje accent.",
+      "BDO Grotesk voor tekst, Geist Mono voor cijfers.",
+      "Grid van 12 kolommen met 20 px kolomafstand.",
+      "Haarlijnen in plaats van kaders; schaduw alleen op losse kaarten.",
+      "Eén beweegcurve voor alles wat schuift."
+    ],
+    "rules": [
+      {
+        "name": "Eén accent",
+        "body": "Oranje komt alleen voor bij status en merk en vult nooit een vlak groter dan een tag of knop.",
+        "section": "colors"
+      },
+      {
+        "name": "Cijfers in mono",
+        "body": "Een getal dat iets meet of telt staat in Geist Mono.",
+        "section": "typography"
+      },
+      {
+        "name": "Twee gewichten",
+        "body": "Alleen 400 en 500; nadruk komt uit maat en kleur.",
+        "section": "typography"
+      },
+      {
+        "name": "Plat tenzij los",
+        "body": "Alleen kaarten die schuin op de pagina liggen krijgen schaduw.",
+        "section": "elevation"
+      }
+    ]
+  }
+}
