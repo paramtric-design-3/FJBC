@@ -578,3 +578,13 @@ html.fjbc-on [data-fjbc-logo] { visibility: hidden; }
 .work__more { margin-top: 16px; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); }
 .work__more span { color: rgba(19, 19, 19, .6); }
 .work__more:hover { color: var(--accent); }
+
+/* ---------- menu op mobiel ----------
+   Het menu is hier even breed als het scherm. De pagina schuift daarom niet opzij,
+   het menu verschijnt als vlak eroverheen. Zo blijft de pagina bij sluiten heel. */
+@media (max-width: 900px) {
+  .menu-frame { display: none; }
+  .menu-open .site, .menu-open .footer { transform: none; }
+  .menu { transform: none; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+  .menu-open .menu { opacity: 1; transition: opacity .35s; }
+}
