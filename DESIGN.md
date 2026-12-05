@@ -127,7 +127,7 @@ components:
 
 # Design System: FJBC
 
-Dit document legt vast hoe de FJBC-website eruitziet en werkt. Alle waarden komen uit de gebouwde site: [style.css](public/assets/css/style.css), [index.html](public/index.html), [shop.html](public/shop.html), [main.js](public/assets/js/main.js) en [intro.js](public/assets/js/intro.js). De tokens staan ook als CSS in [tokens.css](public/assets/css/tokens.css).
+Dit document legt vast hoe de FJBC-website eruitziet en werkt. Alle waarden komen uit de gebouwde site: [style.css](public/assets/css/style.css), [index.html](public/index.html), [shop.html](public/shop.html), [main.js](public/assets/js/main.js) en [intro.js](public/assets/js/intro.js). De tokens staan ook als CSS in [tokens.css](public/assets/css/tokens.css). Een bladerbare versie met voorbeelden staat op https://claude.ai/artifact/GGWufQzQuMLAw8SQi5N6nu.
 
 ## Overview
 
@@ -177,7 +177,7 @@ Beide letters zijn lokaal opgeslagen als woff2 in [assets/fonts](public/assets/f
 ### Hiërarchie
 - **Footerwoord** (500, 37vw, regelhoogte 0,74, spatiëring -0,06em): alleen "FJBC" onderaan, over de volle breedte.
 - **Display** (400, clamp(2,4rem, 4vw, 4,6rem), regelhoogte 1): paginakoppen en de stelling op de homepage.
-- **Dienstentitel** (500, clamp(2,6rem, 4,72vw, 5,4rem), regelhoogte 1,06): de vier diensten. Op mobiel clamp(1,9rem, 8vw, 3rem).
+- **Dienstentitel** (500, clamp(2,6rem, 4,72vw, 5,4rem), regelhoogte 1,06): de vijf diensten. Op mobiel clamp(1,9rem, 8vw, 3rem).
 - **Menulink** (400, 2,2rem, regelhoogte 1,15): de vijf links in het menu.
 - **Intro** (400, clamp(1,4rem, 2vw, 2,2rem), regelhoogte 1,08): de openingszin in de hero, maximaal 17em breed.
 - **Grote tekst** (400, 1,25rem, regelhoogte 1,4): lopende tekst in de introductie, de shop en juridische pagina's, maximaal 40em breed.
@@ -246,7 +246,7 @@ Lijnen zijn 1 px in Inkt 15 %. Ze scheiden regels in de projectlijst, het menu e
 - Een lijst met haarlijnen ertussen. De actieve regel schuift 16 px naar rechts en krijgt een stip in de projectkleur. Links ervan ligt een stapel van drie kaarten in verhouding 4:5. De voorste kaart volgt de muis en de achterste kaarten waaieren uit bij hover. Bij een project met een 3D-model vervangt een draaibaar model de stapel.
 
 ### Dienstenlijst
-- Vier grote titels met een nummer in mono ervoor. De actieve dienst staat in inkt, de andere in Inkt 50 %. De omschrijving klapt open in 0,7 s. Rechts staat een beeld in verhouding 3:4 dat mee scrollt en wisselt per dienst. Op mobiel staan alle diensten open en wisselt er niets.
+- Vijf grote titels met een nummer in mono ervoor. De actieve dienst staat in inkt, de andere in Inkt 50 %. De omschrijving klapt open in 0,7 s. Rechts staat een beeld in verhouding 3:4 dat mee scrollt en wisselt per dienst. Op mobiel staan alle diensten open en wisselt er niets.
 
 ### Shopkaart
 - Beeld in verhouding 4:5, hoek 4 px. Daaronder naam en prijs op één regel, specificatie in mono en een knop "Bestellen". Bij hover schaalt het beeld naar 104 % in 1,2 s. Tekeningen staan in hun geheel op wit met 10 % binnenruimte.
